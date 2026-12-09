@@ -1,0 +1,7 @@
+wwwroot\animations\binary-tree.gif
+wwwroot\animations\bubble-sort.gif
+wwwroot\animations\carbon-cycle.gif
+wwwroot\animations\gear-mechanism.gif
+wwwroot\animations\geometric-transform.gif
+wwwroot\animations\solar-system.gif
+wwwroot\css\app.css

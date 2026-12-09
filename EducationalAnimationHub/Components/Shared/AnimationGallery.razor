@@ -1,0 +1,45 @@
+@using EducationalAnimationHub.Models
+
+<section class="gallery-section">
+    <div class="gallery-header">
+        <h2>EXPLORE ANIMATION LIBRARY (@Animations.Count)</h2>
+        <span class="offline-tag">OFFLINE LOCAL ASSETS</span>
+    </div>
+
+    @if (!Animations.Any())
+    {
+        <div class="empty-state">
+            <p>No animations match the current category or favorites filter.</p>
+        </div>
+    }
+    else
+    {
+        <div class="gallery-grid">
+            @foreach (var anim in Animations)
+            {
+                <AnimationCard Title="@anim.Title"
+                               Category="@anim.Category"
+                               Description="@anim.ShortSummary"
+                               LocalFilePath="@anim.LocalFilePath"
+                               IsFavorite="@anim.IsFavorite"
+                               IsSelected="@(SelectedAnimationId == anim.Id)"
+                               OnSelect="() => OnAnimationSelected.InvokeAsync(anim)"
+                               OnToggleFavorite="() => OnFavoriteToggled.InvokeAsync(anim.Id)" />
+            }
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public List<AnimationItem> Animations { get; set; } = new();
+
+    [Parameter]
+    public int? SelectedAnimationId { get; set; }
+
+    [Parameter]
+    public EventCallback<AnimationItem> OnAnimationSelected { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnFavoriteToggled { get; set; }
+}

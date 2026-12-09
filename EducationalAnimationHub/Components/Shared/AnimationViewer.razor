@@ -1,0 +1,110 @@
+<section class="viewer-panel">
+    <div class="viewer-topbar">
+        <div class="viewer-title-group">
+            <span class="viewer-cat-tag">@Category</span>
+            <h2>@Title</h2>
+        </div>
+
+        <div class="viewer-controls">
+            <button class="ctrl-btn" @onclick="() => OnPrevious.InvokeAsync()" title="Previous Animation">
+                ◀ Prev
+            </button>
+            <button class="ctrl-btn" @onclick="() => OnNext.InvokeAsync()" title="Next Animation">
+                Next ▶
+            </button>
+            <button class="ctrl-btn @(IsFavorite ? "fav-active" : "")"
+                    @onclick="() => OnToggleFavorite.InvokeAsync()">
+                @(IsFavorite ? "★ Favorited" : "☆ Favorite")
+            </button>
+            <button class="ctrl-btn" @onclick="() => OnToggleViewer.InvokeAsync()">
+                @(IsViewerVisible ? "Hide Animation" : "Show Animation")
+            </button>
+            <button class="ctrl-btn" @onclick="() => OnToggleExplanation.InvokeAsync()">
+                @(IsExplanationVisible ? "Hide Explanation" : "Show Explanation")
+            </button>
+        </div>
+    </div>
+
+    <div class="viewer-content-grid">
+        @if (IsViewerVisible)
+        {
+            <div class="stage-box">
+                <img src="@LocalFilePath" alt="@Title" class="stage-animation" />
+                <div class="stage-meta">
+                    <span>Local File: <code>wwwroot/@LocalFilePath</code></span>
+                    <span>License: @LicenseInfo</span>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="stage-hidden-box">
+                <p>Animation viewport is currently hidden. Click <strong>"Show Animation"</strong> to resume display.</p>
+            </div>
+        }
+
+        @if (IsExplanationVisible)
+        {
+            <div class="explanation-box">
+                <h3>CONCEPTUAL EXPLANATION</h3>
+                <p class="explanation-text">@DetailedExplanation</p>
+
+                <div class="takeaway-box">
+                    <strong>KEY LEARNING POINTS:</strong>
+                    <p>@KeyTakeaways</p>
+                </div>
+
+                <div class="attribution-box">
+                    <small><strong>Source:</strong> @SourceAttribution</small>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Category { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string DetailedExplanation { get; set; } = string.Empty;
+
+    [Parameter]
+    public string KeyTakeaways { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string LocalFilePath { get; set; } = string.Empty;
+
+    [Parameter]
+    public string SourceAttribution { get; set; } = string.Empty;
+
+    [Parameter]
+    public string LicenseInfo { get; set; } = string.Empty;
+
+    [Parameter]
+    public bool IsFavorite { get; set; }
+
+    [Parameter]
+    public bool IsViewerVisible { get; set; } = true;
+
+    [Parameter]
+    public bool IsExplanationVisible { get; set; } = true;
+
+    [Parameter]
+    public EventCallback OnPrevious { get; set; }
+
+    [Parameter]
+    public EventCallback OnNext { get; set; }
+
+    [Parameter]
+    public EventCallback OnToggleFavorite { get; set; }
+
+    [Parameter]
+    public EventCallback OnToggleViewer { get; set; }
+
+    [Parameter]
+    public EventCallback OnToggleExplanation { get; set; }
+}

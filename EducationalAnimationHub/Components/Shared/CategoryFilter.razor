@@ -1,0 +1,40 @@
+<div class="filter-bar">
+    <div class="category-pills">
+        @foreach (var category in Categories)
+        {
+            var isSelected = category.Equals(SelectedCategory, StringComparison.OrdinalIgnoreCase);
+            <button class="pill-btn @(isSelected ? "active" : "")"
+                    @onclick="() => OnCategorySelected.InvokeAsync(category)">
+                @category
+            </button>
+        }
+    </div>
+
+    <div class="filter-actions">
+        <button class="fav-filter-btn @(ShowOnlyFavorites ? "active" : "")"
+                @onclick="() => OnToggleFavoritesFilter.InvokeAsync()">
+            <span>@(ShowOnlyFavorites ? "★ Showing Favorites" : "☆ Favorites Only")</span>
+            <span class="badge-count">@FavoritesCount</span>
+        </button>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public List<string> Categories { get; set; } = new();
+
+    [Parameter]
+    public string SelectedCategory { get; set; } = "All";
+
+    [Parameter]
+    public bool ShowOnlyFavorites { get; set; }
+
+    [Parameter]
+    public int FavoritesCount { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnCategorySelected { get; set; }
+
+    [Parameter]
+    public EventCallback OnToggleFavoritesFilter { get; set; }
+}

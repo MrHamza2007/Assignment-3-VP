@@ -1,0 +1,46 @@
+<div class="anim-card @(IsSelected ? "selected" : "")" @onclick="() => OnSelect.InvokeAsync()">
+    <div class="card-thumb-wrapper">
+        <img src="@LocalFilePath" alt="@Title" class="card-thumb" loading="lazy" />
+        <span class="category-badge">@Category</span>
+        <button class="card-fav-btn @(IsFavorite ? "is-fav" : "")"
+                title="Toggle Favorite"
+                @onclick:stopPropagation="true"
+                @onclick="() => OnToggleFavorite.InvokeAsync()">
+            @(IsFavorite ? "★" : "☆")
+        </button>
+    </div>
+
+    <div class="card-body">
+        <h3 class="card-title">@Title</h3>
+        <p class="card-desc">@Description</p>
+        <div class="card-footer">
+            <span class="status-indicator">@(IsSelected ? "● ACTIVE IN VIEWER" : "▶ CLICK TO INSPECT")</span>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Title { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Category { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string Description { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public string LocalFilePath { get; set; } = string.Empty;
+
+    [Parameter]
+    public bool IsFavorite { get; set; }
+
+    [Parameter]
+    public bool IsSelected { get; set; }
+
+    [Parameter]
+    public EventCallback OnSelect { get; set; }
+
+    [Parameter]
+    public EventCallback OnToggleFavorite { get; set; }
+}

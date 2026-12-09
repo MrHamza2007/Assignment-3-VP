@@ -1,0 +1,60 @@
+@page "/"
+@inject AnimationService AnimService
+@implements IDisposable
+
+<PageTitle>Interactive Educational Animation Hub</PageTitle>
+
+<div class="hub-container">
+    <CategoryFilter Categories="@AnimService.GetCategories()"
+                    SelectedCategory="@AnimService.SelectedCategory"
+                    ShowOnlyFavorites="@AnimService.ShowOnlyFavorites"
+                    FavoritesCount="@AnimService.GetFavoritesCount()"
+                    OnCategorySelected="HandleCategorySelected"
+                    OnToggleFavoritesFilter="HandleToggleFavoritesFilter" />
+
+    @if (AnimService.SelectedAnimation != null)
+    {
+        <AnimationViewer Title="@AnimService.SelectedAnimation.Title"
+                         Category="@AnimService.SelectedAnimation.Category"
+                         DetailedExplanation="@AnimService.SelectedAnimation.DetailedExplanation"
+                         KeyTakeaways="@AnimService.SelectedAnimation.KeyTakeaways"
+                         LocalFilePath="@AnimService.SelectedAnimation.LocalFilePath"
+                         SourceAttribution="@AnimService.SelectedAnimation.SourceAttribution"
+                         LicenseInfo="@AnimService.SelectedAnimation.LicenseInfo"
+                         IsFavorite="@AnimService.SelectedAnimation.IsFavorite"
+                         IsViewerVisible="@AnimService.IsViewerVisible"
+                         IsExplanationVisible="@AnimService.IsExplanationExpanded"
+                         OnPrevious="AnimService.SelectPreviousAnimation"
+                         OnNext="AnimService.SelectNextAnimation"
+                         OnToggleFavorite="() => AnimService.ToggleFavorite(AnimService.SelectedAnimation.Id)"
+                         OnToggleViewer="AnimService.ToggleViewerVisibility"
+                         OnToggleExplanation="AnimService.ToggleExplanationVisibility" />
+    }
+
+    <AnimationGallery Animations="@AnimService.GetFilteredAnimations()"
+                      SelectedAnimationId="@AnimService.SelectedAnimation?.Id"
+                      OnAnimationSelected="AnimService.SelectAnimation"
+                      OnFavoriteToggled="AnimService.ToggleFavorite" />
+</div>
+
+@code {
+    protected override void OnInitialized()
+    {
+        AnimService.OnStateChanged += StateHasChanged;
+    }
+
+    private void HandleCategorySelected(string category)
+    {
+        AnimService.SelectCategory(category);
+    }
+
+    private void HandleToggleFavoritesFilter()
+    {
+        AnimService.ToggleFavoritesFilter();
+    }
+
+    public void Dispose()
+    {
+        AnimService.OnStateChanged -= StateHasChanged;
+    }
+}
